@@ -36,7 +36,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Download plan text artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: tfplan-${{ inputs.stack }}-text
           path: plan_artifacts
@@ -74,6 +74,6 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
       - name: Post plan as PR comment
-        uses: thollander/actions-comment-pull-request@v3
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b
         with:
           message: ${{ steps.prep_comment.outputs.message }}
