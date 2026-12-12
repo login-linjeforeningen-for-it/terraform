@@ -14,7 +14,7 @@
 
 ---
 
-Terraform configuration for Login infrastructure. Manages DNS records in OVHcloud, syncing domains from Domeneshop, and provisions supporting infrastructure modules.
+Terraform configuration for Login infrastructure. Manages DNS records in OVHcloud.
 
 State is stored in an S3-compatible backend on OVH.
 
@@ -28,8 +28,6 @@ State is stored in an S3-compatible backend on OVH.
    export OVH_APPLICATION_KEY=...      # OVH API (region ovh-ca) - DNS records
    export OVH_APPLICATION_SECRET=...
    export OVH_CONSUMER_KEY=...
-   export DOMENESHOP_TOKEN=...         # Domeneshop API - domain list data source
-   export DOMENESHOP_SECRET=...
    ```
 
 2. **Initialize and apply**
@@ -43,5 +41,3 @@ State is stored in an S3-compatible backend on OVH.
 ## Project Structure
 
 - `dns/` - DNS records for all Login domains managed in OVHcloud
-- `dns/modules.tf` - Pulls domain names from the Domeneshop module
-- `modules/domeneshop/` - Reads domains registered in Domeneshop
