@@ -23,15 +23,17 @@ jobs:
         working-directory: ${{ inputs.stack }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - name: Setup OpenTofu
-        uses: opentofu/setup-opentofu@v1
+        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f
+        with:
+          tofu_version: 1.13.11
       - name: OpenTofu Init
         run: tofu init
       - name: OpenTofu ${{ inputs.action }}
         run: tofu ${{ inputs.action }} ${{ inputs.action=='fmt' && '-check' || '' }} ${{ inputs.action=='plan' && format('-out=tfplan-{0}.binary', inputs.stack) || '' }}
       - name: Upload tfplan as artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         if: ${{ inputs.action == 'plan' }}
         with:
           name: tfplan-${{ inputs.stack }}
@@ -42,7 +44,7 @@ jobs:
         run: tofu show -no-color tfplan-${{ inputs.stack }}.binary > tfplan-${{ inputs.stack }}.txt
       - name: Upload plan text as artifact
         if: ${{ inputs.action == 'plan' }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: tfplan-${{ inputs.stack }}-text
           # Prefix path with stack folder for same reason as above
