@@ -5,22 +5,7 @@ on:
       stack:
         required: true
         type: string
-    secrets:
-      AWS_ACCESS_KEY_ID:
-        required: true
-      AWS_SECRET_ACCESS_KEY:
-        required: true
-      OVH_APPLICATION_KEY:
-        required: true
-      OVH_APPLICATION_SECRET:
-        required: true
-      OVH_CONSUMER_KEY:
-        required: true
-      DOMENESHOP_TOKEN:
-        required: false
-      DOMENESHOP_SECRET:
-        required: false
-      
+
 jobs:
   validate:
     uses: ./.github/workflows/tofu.yml
@@ -28,14 +13,14 @@ jobs:
     with:
       stack: ${{ inputs.stack }}
       action: "validate"
-      env: "development"
+      env: "plan"
   fmt:
     uses: ./.github/workflows/tofu.yml
     secrets: inherit
     with:
       stack: ${{ inputs.stack }}
       action: "fmt"
-      env: "development"
+      env: "plan"
   plan:
     needs: [validate, fmt]
     uses: ./.github/workflows/tofu.yml
@@ -43,7 +28,7 @@ jobs:
     with:
       stack: ${{ inputs.stack }}
       action: "plan"
-      env: "development"
+      env: "plan"
   comment:
     needs: [plan]
     runs-on: ubuntu-latest

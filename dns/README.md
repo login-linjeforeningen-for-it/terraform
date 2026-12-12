@@ -2,10 +2,10 @@
 
 DNS records for all in-scope Login domains, hosted on **OVHcloud** (region
 `ovh-ca`). Zones are created out of band; this stack manages only the records.
-Domain list comes from the Domeneshop module.
+The domain list is `local.managed_domains` in `locals.tf`. Add new domains there.
 
-The 5 domains on Domeneshop managed DNS (`ns*.hyp.net`) are excluded via
-`local.hypnet_domains` in `locals.tf`.
+The 5 domains on Domeneshop managed DNS (`ns*.hyp.net`: agni.no,
+ingalinjeforeningen.no, lnga.no, lngalinjeforening.no, tekkom.no) are not in that list.
 
 ## Required secrets
 
@@ -17,7 +17,3 @@ OVH API (DNS records):
 - `OVH_APPLICATION_KEY`
 - `OVH_APPLICATION_SECRET`
 - `OVH_CONSUMER_KEY`
-
-Domeneshop API (domain list data source):
-- `DOMENESHOP_TOKEN`
-- `DOMENESHOP_SECRET`
