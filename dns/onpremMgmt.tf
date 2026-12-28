@@ -6,7 +6,6 @@ locals {
     "pve",
     "truenas",
     "pelican",
-    "pfsense",
     "usb",
     "wazuh",
   ]
