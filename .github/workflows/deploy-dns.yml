@@ -7,6 +7,9 @@ on:
     paths:
       - 'dns/**'
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-dns
   cancel-in-progress: false
